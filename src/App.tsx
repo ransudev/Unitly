@@ -9,6 +9,7 @@ import { ProgramSelector } from "./components/ProgramSelector";
 import { StickyQpiHeader } from "./components/StickyQpiHeader";
 import { YearSection } from "./components/YearSection";
 import { Toolbar } from "./components/Toolbar";
+import { LogoMark } from "./components/Logo";
 
 export default function App() {
   const curriculum = useCurriculum();
@@ -40,7 +41,7 @@ export default function App() {
   const handleImport = async (file: File) => {
     const parsed = parseBackup(await file.text());
     if (!parsed) {
-      alert("That file isn't a BlueQPI backup.");
+      alert("That file isn't a Unitly backup.");
       return;
     }
     const target = parsed.program && programs.some((p) => p.code === parsed.program) ? parsed.program : program?.code;
@@ -75,6 +76,7 @@ export default function App() {
         <section className={program ? "mb-6" : "mx-auto max-w-2xl pt-10 sm:pt-20"}>
           {!program && (
             <div className="mb-6 text-center">
+              <LogoMark className="mx-auto mb-5 size-16 rounded-2xl shadow-lg shadow-addu/30" />
               <h1 className="text-3xl font-black tracking-tight text-addu-dark sm:text-4xl dark:text-white">
                 Your QPI, <span className="text-addu dark:text-addu-light">instantly.</span>
               </h1>
@@ -148,7 +150,7 @@ export default function App() {
           <p>
             Honors shown are estimates using{" "}
             {HONORS.map((h) => `${h.label} ${h.min.toFixed(2)}`).join(", ")}, and Dean's List {DEANS_LIST_MIN.toFixed(2)}{" "}
-            semestral. Confirm cutoffs and any extra requirements in the current AdDU Student Handbook. BlueQPI is a student
+            semestral. Confirm cutoffs and any extra requirements in the current AdDU Student Handbook. Unitly is a student
             project, not an official AdDU tool.
           </p>
         </div>

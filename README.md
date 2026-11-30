@@ -1,4 +1,4 @@
-# BlueQPI
+# Unitly
 
 Instant, zero-login QPI calculator for Ateneo de Davao University students. Pick your program, enter grades, and see
 Semestral, Yearly and Cumulative QPI update as you type. Everything is saved in your browser (`localStorage`).

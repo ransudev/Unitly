@@ -1,6 +1,7 @@
 import type { QpiSummary } from "../hooks/useQpiCalculator";
 import { formatQpi, formatUnits, latinHonor } from "../lib/qpi";
 import { ThemeToggle } from "./ThemeToggle";
+import { Logo } from "./Logo";
 
 interface Props {
   programCode: string | null;
@@ -25,10 +26,12 @@ export function StickyQpiHeader({ programCode, summary, precise, onTogglePrecise
   return (
     <header className="sticky top-0 z-20 bg-addu-dark text-white shadow-lg shadow-addu-dark/20">
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2.5 sm:gap-5">
-        <div className="flex shrink-0 items-center gap-2">
-          <span className="grid size-8 place-items-center rounded-lg bg-addu font-black">Q</span>
-          <span className="hidden font-bold tracking-tight sm:block">
-            Blue<span className="text-addu-light">QPI</span>
+        <div className="shrink-0">
+          <span className="sm:hidden">
+            <Logo showName={!summary} />
+          </span>
+          <span className="hidden sm:block">
+            <Logo />
           </span>
         </div>
 

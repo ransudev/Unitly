@@ -25,7 +25,7 @@ describe("sanitizeState", () => {
 
 describe("parseBackup", () => {
   it("reads a full backup file", () => {
-    const r = parseBackup(JSON.stringify({ app: "BlueQPI", program: "BS CS", state: { grades: { x: "B" } } }));
+    const r = parseBackup(JSON.stringify({ app: "Unitly", program: "BS CS", state: { grades: { x: "B" } } }));
     expect(r?.program).toBe("BS CS");
     expect(r?.state.grades).toEqual({ x: "B" });
   });

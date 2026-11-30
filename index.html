@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0033A0" />
     <meta name="description" content="Instant QPI calculator for Ateneo de Davao University students." />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230033A0'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E" />
-    <title>BlueQPI</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Unitly — AdDU QPI Calculator</title>
     <script>
       try {
-        var t = localStorage.getItem("blueqpi:v1:theme");
+        var t = localStorage.getItem("unitly:v1:theme") || localStorage.getItem("blueqpi:v1:theme");
         if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) {
           document.documentElement.classList.add("dark");
         }

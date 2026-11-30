@@ -1,5 +1,5 @@
 """
-Fetch the AdDU curriculum once and save it as public/data/curriculum.json for BlueQPI.
+Fetch the AdDU curriculum once and save it as public/data/curriculum.json for Unitly.
 
 Usage:
     pip install requests
@@ -42,7 +42,7 @@ def download() -> list:
     try:
         response = requests.get(
             SOURCE_URL,
-            headers={"Accept": "application/json", "User-Agent": "BlueQPI curriculum snapshot (student project)"},
+            headers={"Accept": "application/json", "User-Agent": "Unitly curriculum snapshot (student project)"},
             timeout=30,
         )
     except requests.RequestException as error:
@@ -151,7 +151,7 @@ def report(raw: list, data: dict, warnings: list[str]) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Snapshot the AdDU curriculum for BlueQPI.")
+    parser = argparse.ArgumentParser(description="Snapshot the AdDU curriculum for Unitly.")
     parser.add_argument("--input", type=Path, help="Use a saved raw JSON file instead of downloading")
     parser.add_argument("--output", type=Path, default=OUTPUT_FILE, help="Where to save (default: public/data/curriculum.json)")
     args = parser.parse_args()

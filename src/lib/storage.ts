@@ -15,7 +15,22 @@ export interface ProgramState {
 
 export const emptyState = (): ProgramState => ({ grades: {}, unitOverrides: {}, custom: {}, completed: {} });
 
-const PREFIX = "blueqpi:v1:";
+const PREFIX = "unitly:v1:";
+const OLD_PREFIX = "blueqpi:v1:"; // name before the rename to Unitly
+
+/** One-time move of data saved under the old app name, so nobody loses grades. */
+(function migrateOldKeys() {
+  try {
+    for (const k of Object.keys(localStorage)) {
+      if (!k.startsWith(OLD_PREFIX)) continue;
+      const nk = PREFIX + k.slice(OLD_PREFIX.length);
+      if (localStorage.getItem(nk) === null) localStorage.setItem(nk, localStorage.getItem(k) ?? "");
+      localStorage.removeItem(k);
+    }
+  } catch {
+    /* storage unavailable */
+  }
+})();
 export const KEYS = {
   lastProgram: `${PREFIX}last-program`,
   theme: `${PREFIX}theme`,
@@ -85,7 +100,7 @@ export function saveProgramState(code: string, state: ProgramState): void {
 }
 
 export interface BackupFile {
-  app: "BlueQPI";
+  app: "Unitly";
   version: 1;
   program: string;
   curriculumFetchedAt: string;
@@ -95,7 +110,7 @@ export interface BackupFile {
 
 export function downloadBackup(program: string, fetchedAt: string, state: ProgramState): void {
   const backup: BackupFile = {
-    app: "BlueQPI",
+    app: "Unitly",
     version: 1,
     program,
     curriculumFetchedAt: fetchedAt,
@@ -106,7 +121,7 @@ export function downloadBackup(program: string, fetchedAt: string, state: Progra
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `blueqpi-${program.replace(/\s+/g, "")}-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `unitly-${program.replace(/\s+/g, "")}-${new Date().toISOString().slice(0, 10)}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();
