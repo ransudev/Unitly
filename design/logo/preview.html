@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unitly logo options</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 24px 16px;
+        background: #fafafa;
+        color: #111827;
+        font-family: Inter, system-ui, sans-serif;
+      }
+      h1 { font-size: 20px; margin: 0 0 16px; }
+      .grid {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        max-width: 1100px;
+      }
+      .card { background: #f3f4f6; border-radius: 16px; padding: 16px; }
+      .name { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+      .note { font-size: 12px; color: #6b7280; margin-bottom: 12px; }
+      .row { display: flex; align-items: flex-end; gap: 12px; }
+      .dark { background: #111827; border-radius: 10px; padding: 8px; display: flex; gap: 8px; align-items: flex-end; }
+      .lockup { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+      .lockup span { color: #1d3fa6; }
+    </style>
+  </head>
+  <body>
+    <h1>Unitly logo options</h1>
+    <div class="grid" id="grid"></div>
+    <script>
+      const options = [
+        ['grad-1-blue', 'Grad cap · Blue', 'From your reference: U with a folded right arm and a graduation cap.'],
+        ['grad-2-light', 'Grad cap · Light', 'Light tile, blue U, navy cap.'],
+        ['grad-3-outline', 'Grad cap · Outline', 'White tile with a blue border.'],
+        ['grad-4-navy', 'Grad cap · Navy', 'Dark tile, white U. Good for dark mode.'],
+        ['1-classic', 'Classic', 'Blue tile with a bold rounded U. Safest, reads well at 16px.'],
+        ['2-unit-dot', 'Unit dot', 'A dot (one unit) sitting in the U, like a cup holding your units.'],
+        ['3-blocks', 'Blocks', 'U built from three pieces: subjects stacking into a semester.'],
+        ['4-rising', 'Rising', 'Right arm taller than the left, like a chart going up (QPI).'],
+        ['5-calendar', 'Calendar', 'Calendar tabs on top, hinting at the auto schedule feature.'],
+        ['6-soft', 'Soft', 'Light tile, blue U. Quieter, matches the site\'s soft cards.'],
+        ['7-mark-only', 'Mark only', 'No tile, just the U. For use next to the wordmark.'],
+        ['8-circle', 'Circle', 'Classic U in a round badge. Good for avatars.'],
+      ];
+      document.getElementById('grid').innerHTML = options
+        .map(
+          ([file, name, note]) => `
+          <div class="card">
+            <div class="name">${name}</div>
+            <div class="note">${note}</div>
+            <div class="row">
+              <img src="${file}.svg" width="96" height="96" alt="">
+              <img src="${file}.svg" width="32" height="32" alt="">
+              <img src="${file}.svg" width="16" height="16" alt="">
+              <div class="dark">
+                <img src="${file}.svg" width="32" height="32" alt="">
+                <img src="${file}.svg" width="16" height="16" alt="">
+              </div>
+            </div>
+            <div class="lockup"><img src="${file}.svg" width="28" height="28" alt=""><div>Unit<span>ly</span></div></div>
+          </div>`,
+        )
+        .join('');
+    </script>
+  </body>
+</html>

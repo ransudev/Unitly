@@ -1,0 +1,23 @@
+{
+  "programs": [
+    {
+      "id": "bs-sample",
+      "name": "BS Sample Program (mock)",
+      "years": [
+        {
+          "year": 1,
+          "semesters": [
+            {
+              "semester": 1,
+              "subjects": [
+                { "code": "MOCK 101", "title": "Introduction to Mock Studies", "units": 3 },
+                { "code": "MOCK 102", "title": "Fundamentals of Placeholder Data", "units": 3 },
+                { "code": "MOCK 103", "title": "Sample Laboratory", "units": 1 }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

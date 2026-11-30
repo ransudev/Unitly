@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Logo vs reference</title>
+    <style>
+      body { margin: 0; padding: 16px; font-family: system-ui, sans-serif; background: #fff; }
+      .row { display: flex; gap: 16px; flex-wrap: wrap; }
+      figure { margin: 0; font-size: 12px; color: #555; }
+      .stack { position: relative; width: 360px; height: 360px; }
+      .stack img { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .stack img + img { opacity: 0.5; }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <figure><img src="reference.webp" width="360" height="360" alt="" /><figcaption>Reference</figcaption></figure>
+      <figure><img src="unitly-logo.svg" width="360" height="360" alt="" /><figcaption>SVG</figcaption></figure>
+      <figure>
+        <div class="stack"><img src="reference.webp" alt="" /><img src="unitly-logo.svg" alt="" /></div>
+        <figcaption>Overlay (SVG at 50%)</figcaption>
+      </figure>
+    </div>
+  </body>
+</html>
